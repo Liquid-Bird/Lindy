@@ -111,13 +111,20 @@
   if (j.a) { $('act').textContent = j.a; $('actBox').hidden = false; }
   $('get').href = releases;
 
-  var android = /Android/i.test(navigator.userAgent);
+  var ua = navigator.userAgent;
+  var android = /Android/i.test(ua);
+  var iphone = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   if (android) {
     $('open').href = 'intent://e/' + code + '#Intent;scheme=lindy;package=at.noah.mindy_glass;S.browser_fallback_url=' +
       encodeURIComponent(releases) + ';end';
+  } else if (iphone) {
+    // iPhone: LIndy kommt ueber TestFlight, der Link oeffnet die App direkt
+    $('open').href = 'lindy://e/' + code;
+    $('get').hidden = true;
+    $('hint').textContent = 'Safari fragt kurz, ob LIndy geöffnet werden soll. LIndy fürs iPhone gibt es über TestFlight.';
   } else {
     $('open').hidden = true;
-    $('hint').textContent = 'Öffne diesen Link auf deinem Android-Handy mit LIndy, um dich einzutragen.';
+    $('hint').textContent = 'Öffne diesen Link auf deinem Handy mit LIndy, um dich einzutragen.';
   }
   $('ok').hidden = false;
 })();
